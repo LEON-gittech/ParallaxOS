@@ -28,6 +28,19 @@
 
 **ParallaxOS (`v0.0.1`)** 基于轻量级 **Debian 12 Minimal** 内核原语，首次在操作系统层面把 **「人（`P_H`）」与「Agent（`P_A`）」拆分为两个一等隔离主体**：各自拥有独立的 `1440×900` Wayland 合成器视窗（**我的桌面 `V_H`** 与 **Agent 桌面 `V_A`**），共享同一份 **无锁并行读 + MVCC 写时复制（Copy-on-Write）并行写** 的 `/workspace`，并以类似 **macOS 多桌面（Spaces）+ 实时画中画（PiP）** 的直觉交互呈现。
 
+### 传统操作系统 vs. 下一代后 AGI 操作系统（`ParallaxOS`）
+
+| 核心维度 / 系统保障 | 传统桌面操作系统<br/><sub>（macOS / Windows / 常规 Linux 本地跑 Agent）</sub> | 割裂的远端云沙盒<br/><sub>（独立远程虚拟机 / 云浏览器容器）</sub> | **ParallaxOS `v0.0.1`**<br/><sub>（后 AGI 双主体并行操作系统）</sub> |
+| :--- | :---: | :---: | :---: |
+| **零鼠标争抢与零键盘焦点劫持** | ❌<br/><sub>Agent 弹窗/点击直接打断你的输入</sub> | ✅<br/><sub>运行在远端独立机器</sub> | ✅<br/><sub>双独立 Wayland 合成器（`V_H` ⊥ `V_A`）</sub> |
+| **同一 `/workspace` 零拷贝无锁并行读** | ✅<br/><sub>共享本地磁盘目录</sub> | ❌<br/><sub>需手动上传 / 同步文件</sub> | ✅<br/><sub>共享不可变基线快照 `Base(Eₖ)`</sub> |
+| **同一文件双端并行写与一键三方自动合并** | ❌<br/><sub>并发写互相覆盖或文件锁冲突</sub> | ❌<br/><sub>远端副本与本地文件割裂</sub> | ✅<br/><sub>双挂载 FUSE 分支 `Δ_H` / `Δ_A` + 三方合并</sub> |
+| **Agent 误执行 `rm -rf` 毫秒级无损撤回（`< 1 ms`）** | ❌<br/><sub>本地文件直接损毁难以恢复</sub> | ❌<br/><sub>需耗时回滚整机镜像快照</sub> | ✅<br/><sub>`0.48 ms` 秒级丢弃 `Δ_A`，人类原件零受损</sub> |
+| **macOS 级 30fps 实时画中画与 0ms 横滑切桌面** | ❌<br/><sub>人机被迫挤在同一块屏幕</sub> | ❌<br/><sub>独立网页后台，切换重连卡顿</sub> | ✅<br/><sub>双路热流连接 + `translate3d` 丝滑横滑</sub> |
+| **协议级防误触旁观（`PEEK`）与原子接管（`TAKEOVER`）** | ❌<br/><sub>观察与操作混用同一物理鼠标</sub> | ❌<br/><sub>缺乏 OS 层输入租约仲裁</sub> | ✅<br/><sub>RFB 3.8 协议层丢弃误触包，接管即冻结 Agent</sub> |
+| **主屏幕防偷拍内核级隐私保护** | ❌<br/><sub>Agent 截屏即可读取私人聊天与通知</sub> | ✅<br/><sub>无宿主机显示句柄</sub> | ✅<br/><sub>`bwrap` 物理卸载 `wayland-human` 套接字</sub> |
+| **私人 `~/.ssh` 私钥与大模型明文 API Key 屏蔽** | ❌<br/><sub>提示词注入即可读取本地主目录凭据</sub> | ❌<br/><sub>常在容器环境变量中明文注入 Key</sub> | ✅<br/><sub>`tmpfs` 内核遮蔽 + OS 侧回环凭据代理</sub> |
+
 ---
 
 ## 日常办公全流程实机演示（`v0.0.1`）

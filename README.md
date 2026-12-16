@@ -28,6 +28,19 @@ Real-time streaming Computer-Use Agents (such as OpenAI Skydive and open-source 
 
 **ParallaxOS (`v0.0.1`)** redesigns the desktop stack around a **1 Human + 1 Agent** first-class dual-principal kernel boundary—giving both you and your AI agent independent 1440×900 Wayland desktops over a snapshot-isolated MVCC/Copy-on-Write workspace, wrapped in a familiar **macOS-inspired daily-driver shell**.
 
+### Existing OS vs. Next-Gen Post-AGI OS (`ParallaxOS`)
+
+| Capability / Guarantee | Traditional Desktop OS<br/><sub>(macOS / Windows / Linux + Local Agent)</sub> | Disconnected Cloud VM<br/><sub>(Remote Browser / Container Sandbox)</sub> | **ParallaxOS `v0.0.1`**<br/><sub>(Post-AGI Dual-Principal OS)</sub> |
+| :--- | :---: | :---: | :---: |
+| **Zero Cursor & Keyboard Focus Theft** | ❌<br/><sub>Agent hijacks active window & typing</sub> | ✅<br/><sub>Separate remote VM</sub> | ✅<br/><sub>Independent Wayland desktops (`V_H` ⊥ `V_A`)</sub> |
+| **Live Shared `/workspace` Lock-Free Parallel Read** | ✅<br/><sub>Same local filesystem</sub> | ❌<br/><sub>Manual upload / sync required</sub> | ✅<br/><sub>Zero-copy immutable `Base(Eₖ)` snapshot</sub> |
+| **Concurrent Writes to the Same File + 3-Way Merge** | ❌<br/><sub>Race conditions & overwritten drafts</sub> | ❌<br/><sub>Divergent remote copies</sub> | ✅<br/><sub>Isolated `Δ_H` / `Δ_A` FUSE branches + 1-click merge</sub> |
+| **`< 1 ms` Instant Rollback on Agent `rm -rf`** | ❌<br/><sub>Permanent local data loss</sub> | ❌<br/><sub>Slow full-VM snapshot restore</sub> | ✅<br/><sub>`0.48 ms` `Δ_A` discard; Human files untouched</sub> |
+| **macOS-Style 30fps Live PiP & 0ms Space Swipe** | ❌<br/><sub>Single shared screen</sub> | ❌<br/><sub>External web tab / reconnect lag</sub> | ✅<br/><sub>Dual hot streams + `translate3d` Space track</sub> |
+| **Wire-Level Read-Only `PEEK` & Atomic `TAKEOVER`** | ❌<br/><sub>Human & Agent fight over one mouse</sub> | ❌<br/><sub>No OS-level `Seat_A` lease gate</sub> | ✅<br/><sub>RFB 3.8 packet gate freezes Agent on Takeover</sub> |
+| **Kernel Screen Privacy (No Snooping on Human Screen)** | ❌<br/><sub>Agent can screenshot private notifications</sub> | ✅<br/><sub>No host display access</sub> | ✅<br/><sub>`wayland-human` unmounted in `bwrap` Realm</sub> |
+| **Private `~/.ssh` & Raw LLM API Key Shielding** | ❌<br/><sub>Readable by prompt-injected shell</sub> | ❌<br/><sub>Keys often passed in sandbox `ENV`</sub> | ✅<br/><sub>`tmpfs` masking + OS-side Credential Proxy</sub> |
+
 ---
 
 ## Live Everyday Workflow Demo (`v0.0.1`)

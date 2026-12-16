@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import threading
@@ -169,6 +170,12 @@ def main() -> None:
         page.keyboard.type("8826", delay=110)
         page.wait_for_timeout(450)
         move_and_click_xy(page, 1260, 757, pause_after=1.3)
+        td_locked = api(base, "GET", "/api/tripdesk/state")
+        if not td_locked.get("locked"):
+            page.keyboard.press("Enter")
+            page.wait_for_timeout(900)
+            td_locked = api(base, "GET", "/api/tripdesk/state")
+        print(f"[Stage 3] PIN 8826 -> locked={td_locked.get('locked')}, order={td_locked.get('order_id')}", flush=True)
         page.screenshot(path=str(out_dir / "05_agent_space_takeover_locked.png"))
 
         move_and_click(page, ".agent-hud .hud-ghost", pause_after=1.1)
@@ -241,6 +248,8 @@ def main() -> None:
         mp4_silent.unlink(missing_ok=True)
     else:
         mp4_silent.rename(mp4_path)
+    shutil.rmtree(raw_dir, ignore_errors=True)
+    print(f"=== PARALLAXOS v0.0.1 DEMO RECORDED: {mp4_path} ({round(mp4_path.stat().st_size/1024/1024, 2)} MB, {round(dur, 2)}s) ===", flush=True)
 
 
 if __name__ == "__main__":

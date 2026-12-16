@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Launches Aura Notes chromelessly inside My Space (V_H) without Sway comma parsing issues.
+# Launches Notes chromelessly inside ParallaxOS My Space (V_H) without Sway comma parsing issues.
 set -euo pipefail
 rm -rf /home/human/.config/chromium-human 2>/dev/null || true
 exec chromium \

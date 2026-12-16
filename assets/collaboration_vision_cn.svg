@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 576" width="1200" height="576" role="img" aria-label="后 AGI 时代的人机协作新范式：为什么既不能挤在同一桌面，也不能割裂在远端云沙盒？">
+  <defs>
+    <filter id="softShadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <marker id="vBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0284C7"/>
+    </marker>
+    <marker id="vAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="vGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="vSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- Studio Canvas Card -->
+  <rect x="4" y="4" width="1192" height="568" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Top Headline -->
+  <text x="32" y="42" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="18.5" font-weight="800" fill="#0F172A" letter-spacing="-0.2">后 AGI 时代的人机协作新范式：为什么既不能挤在同一桌面，也不能割裂在远端云沙盒？</text>
+
+  <!-- ===================================================================== -->
+  <!-- LEFT PANEL (x=28..364, w=336): Today's Broken Dichotomy               -->
+  <!-- ===================================================================== -->
+  <g filter="url(#softShadow)">
+    <rect x="28" y="64" width="336" height="484" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+  </g>
+  <rect x="29" y="65" width="334" height="36" rx="15" fill="#F1F5F9"/>
+  <text x="196" y="88" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12.8" font-weight="800" fill="#334155" letter-spacing="0.3">传统方案的两难困境</text>
+
+  <!-- Failure Card A: Shared Desktop -->
+  <rect x="44" y="116" width="304" height="198" rx="12" fill="#FFFBFB" stroke="#FCA5A5" stroke-width="1.6"/>
+  <rect x="56" y="128" width="280" height="28" rx="8" fill="#FEF2F2"/>
+  <text x="196" y="147" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="13" font-weight="800" fill="#B91C1C">方案 A · 传统单桌面直跑 Agent</text>
+
+  <text x="58" y="184" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12.5" font-weight="700" fill="#0F172A">✕ 抢夺鼠标光标与正在打字的键盘焦点</text>
+  <text x="58" y="228" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12.5" font-weight="700" fill="#0F172A">✕ 截屏暴露私人消息，注入可读 ~/.ssh</text>
+  <text x="58" y="272" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12.5" font-weight="700" fill="#0F172A">✕ 与本地 Codex / CC 撞 git 锁与写覆盖</text>
+
+  <!-- Failure Card B: Remote Cloud VM -->
+  <rect x="44" y="332" width="304" height="198" rx="12" fill="#FFFBFB" stroke="#FCA5A5" stroke-width="1.6"/>
+  <rect x="56" y="344" width="280" height="28" rx="8" fill="#FEF2F2"/>
+  <text x="196" y="363" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="13" font-weight="800" fill="#B91C1C">方案 B · 远端独立云沙盒 / 云浏览器</text>
+
+  <text x="58" y="400" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12.5" font-weight="700" fill="#0F172A">✕ 无本地文件 Context，反复打包上传下载</text>
+  <text x="58" y="444" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12.5" font-weight="700" fill="#0F172A">✕ 不通 localhost 与公司内网 / VPN 环境</text>
+  <text x="58" y="488" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12.5" font-weight="700" fill="#0F172A">✕ 登录态割裂，频繁重登 / 2FA 或导 Cookie</text>
+
+  <!-- Center Transition Badge (x=368..424) -->
+  <line x1="368" y1="306" x2="418" y2="306" stroke="#0284C7" stroke-width="3" marker-end="url(#vBlue)"/>
+  <text x="395" y="280" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="11" font-weight="800" fill="#0369A1">范式跃迁</text>
+  <text x="395" y="294" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="11" font-weight="800" fill="#0369A1">ParallaxOS</text>
+
+  <!-- ===================================================================== -->
+  <!-- RIGHT HERO PANEL (x=426..1172, w=746): ParallaxOS Co-Work Model       -->
+  <!-- ===================================================================== -->
+  <g filter="url(#softShadow)">
+    <rect x="426" y="64" width="746" height="484" rx="16" fill="#F8FAFC" stroke="#0284C7" stroke-width="2.2"/>
+  </g>
+  <rect x="427.5" y="65.5" width="743" height="36" rx="14.5" fill="#E0F2FE"/>
+  <text x="799" y="88" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="13" font-weight="800" fill="#0369A1" letter-spacing="0.3">ParallaxOS 未来人机并行协作模型（双独立视窗 · 共享本地 Context）</text>
+
+  <!-- TOP LANE (y=114..252, h=138): Human Space + Codex / Claude Code -->
+  <rect x="444" y="114" width="710" height="138" rx="13" fill="#F0F9FF" stroke="#38BDF8" stroke-width="1.8"/>
+  <text x="462" y="137" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="13" font-weight="800" fill="#0369A1">我的桌面 (My Space · P_H) — 人类专注区 + 人类侧协同 AI Harness</text>
+
+  <!-- 3 Timeline Nodes in Human Space (centers: x=556, x=799, x=1042) -->
+  <rect x="456" y="149" width="208" height="88" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+  <text x="560" y="181" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="13" font-weight="800" fill="#0F172A">人类创作 + Codex / CC</text>
+  <text x="560" y="208" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="11.8" font-weight="600" fill="#0369A1">写文档与配对编程 (读写 Δ_H)</text>
+
+  <line x1="668" y1="193" x2="690" y2="193" stroke="#0284C7" stroke-width="2.2" marker-end="url(#vBlue)"/>
+
+  <rect x="695" y="149" width="208" height="88" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+  <text x="799" y="181" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="13" font-weight="800" fill="#0F172A">持续心流 + 30fps 画中画</text>
+  <text x="799" y="208" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="11.8" font-weight="600" fill="#0369A1">零焦点丢失 · 余光盯梢进度</text>
+
+  <line x1="907" y1="193" x2="929" y2="193" stroke="#0284C7" stroke-width="2.2" marker-end="url(#vBlue)"/>
+
+  <rect x="934" y="149" width="208" height="88" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+  <text x="1038" y="181" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="13" font-weight="800" fill="#065F46">并排三方对比 · 一键合入</text>
+  <text x="1038" y="208" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="11.8" font-weight="600" fill="#047857">无损汇合 (或 0.48ms 秒撤回)</text>
+
+  <!-- MIDDLE INTERACTION CORRIDOR (y=252..314, h=62): 3 Clean Vertical Touchpoints -->
+  <!-- 1. Delegate (Down: Human -> Agent at x=560) -->
+  <line x1="560" y1="241" x2="560" y2="322" stroke="#0284C7" stroke-width="2.3" marker-end="url(#vBlue)"/>
+  <rect x="466" y="269" width="188" height="26" rx="13" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.5"/>
+  <text x="560" y="286" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12" font-weight="800" fill="#0369A1">① Spotlight 一句话交办</text>
+
+  <!-- 2. 0ms Swipe In-Place Auth / Takeover (Bidirectional: Human <-> Agent at x=799) -->
+  <line x1="799" y1="243" x2="799" y2="322" stroke="#D97706" stroke-width="2.3" marker-start="url(#vAmber)" marker-end="url(#vAmber)"/>
+  <rect x="692" y="269" width="214" height="26" rx="13" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <text x="799" y="286" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12" font-weight="800" fill="#B45309">② 0ms 横滑原位登录 / 输审批码</text>
+
+  <!-- 3. MVCC 3-Way Merge (Up: Agent -> Merged Human View at x=1038) -->
+  <line x1="1038" y1="324" x2="1038" y2="243" stroke="#059669" stroke-width="2.3" marker-end="url(#vGreen)"/>
+  <rect x="944" y="269" width="188" height="26" rx="13" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+  <text x="1038" y="286" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12" font-weight="800" fill="#047857">③ MVCC 自动三方合并</text>
+
+  <!-- BOTTOM LANE (y=314..452, h=138): Agent Space (Autonomous Skydive CUA in bwrap) -->
+  <rect x="444" y="314" width="710" height="138" rx="13" fill="#FFFBEB" stroke="#D97706" stroke-width="2" stroke-dasharray="6 3.5"/>
+  <text x="462" y="337" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="13" font-weight="800" fill="#B45309">Agent 桌面 (Agent Space · P_A) — 后台自主 GUI + CLI 执行域 (bwrap 沙盒)</text>
+
+  <rect x="456" y="349" width="208" height="88" rx="10" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="560" y="381" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="13" font-weight="800" fill="#0F172A">Skydive + M4 自主执行</text>
+  <text x="560" y="408" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="11.8" font-weight="600" fill="#B45309">独立网页点选与测试 (写 Δ_A)</text>
+
+  <line x1="668" y1="393" x2="690" y2="393" stroke="#D97706" stroke-width="2.2" marker-end="url(#vAmber)"/>
+
+  <rect x="695" y="349" width="208" height="88" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6"/>
+  <text x="799" y="381" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="13" font-weight="800" fill="#0F172A">遇登录 / 审批码请求接管</text>
+  <text x="799" y="408" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="11.8" font-weight="600" fill="#B45309">同网原位授权 · 免导 Cookie</text>
+
+  <line x1="907" y1="393" x2="929" y2="393" stroke="#D97706" stroke-width="2.2" marker-end="url(#vAmber)"/>
+
+  <rect x="934" y="349" width="208" height="88" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.6"/>
+  <text x="1038" y="381" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="13" font-weight="800" fill="#0F172A">结果交付至独立分支 Δ_A</text>
+  <text x="1038" y="408" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="11.8" font-weight="600" fill="#047857">即便误删 rm -rf 也完全隔离</text>
+
+  <!-- SHARED LOCAL CONTEXT FOUNDATION BAR (y=466..534, h=66) -->
+  <rect x="444" y="466" width="710" height="66" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+  <text x="799" y="493" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12.8" font-weight="800" fill="#065F46">同一宿主零割裂共享底座 — 免云端传文件 · 直通内网服务 · 免导密码与 Cookie</text>
+  <text x="799" y="516" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="11.6" font-weight="700" fill="#0F172A">零拷贝共享 /workspace (Base Eₖ)   ·   直通 localhost 与企业内网   ·   内核级物理屏蔽 ~/.ssh 与明文 Key</text>
+</svg>

@@ -107,8 +107,8 @@
   <text x="204" y="358" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace' font-size="12.5" font-weight="600" fill="#0369A1">sway (wayland-human) + wayvnc :5901</text>
 
   <rect x="50" y="388" width="308" height="68" rx="11" fill="#FFFFFF" stroke="#38BDF8" stroke-width="1.5"/>
-  <text x="204" y="415" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="14.5" font-weight="800" fill="#0F172A">Daily Desktop Apps &amp; Session</text>
-  <text x="204" y="438" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12.5" font-weight="600" fill="#0369A1">Notes (/workspace) · Private D-Bus &amp; Clipboard</text>
+  <text x="204" y="415" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="14.5" font-weight="800" fill="#0F172A">Human Apps &amp; Co-Pilot Harnesses</text>
+  <text x="204" y="438" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12.5" font-weight="600" fill="#0369A1">Notes · Codex / Claude Code CLI (on Δ_H)</text>
 
   <rect x="50" y="468" width="308" height="66" rx="11" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
   <text x="204" y="495" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="14" font-weight="800" fill="#0369A1">Private Human Vault (/home/human)</text>

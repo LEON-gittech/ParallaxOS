@@ -28,18 +28,34 @@ Real-time streaming Computer-Use Agents (such as OpenAI Skydive and open-source 
 
 **ParallaxOS (`v0.0.1`)** redesigns the desktop stack around a **1 Human + 1 Agent** first-class dual-principal kernel boundary—giving both you and your AI agent independent 1440×900 Wayland desktops over a snapshot-isolated MVCC/Copy-on-Write workspace, wrapped in a familiar **macOS-inspired daily-driver shell**.
 
+<p align="center">
+  <img src="./assets/collaboration_vision.svg" width="100%" alt="ParallaxOS High-Level Post-AGI Human-Agent Collaboration Paradigm" />
+</p>
+
+### Explicit AI Role Split: Foreground Harnesses (`Codex` / `Claude Code`) vs. Background Desktop Agents (`Skydive`)
+
+ParallaxOS does **not** banish all AI tools from your personal desktop. Instead, it draws an explicit OS boundary between **two fundamentally different paradigms of AI software**:
+
+- **Foreground Human-Steered Harnesses (`Codex`, `Claude Code / cc`, IDE Copilots) → Live in *My Space* (`P_H`)**: Terminal and editor harnesses are extensions of *your* hands and intent. They continue running natively inside **My Space** directly on your `Base(Eₖ) + Δ_H` workspace with full access to your developer toolchain—and because they don't hijack your GUI cursor or pop browser windows over your screen, they belong right beside you.
+- **Autonomous Computer-Use Agents (`Skydive` / `localdive`, Full-GUI Agents) → Isolated in *Agent Space* (`P_A`)**: Long-horizon GUI+CLI agents that click browsers, navigate web apps, and execute autonomous multi-step workflows run inside **Agent Space** (`bwrap` sandbox on `Base(Eₖ) + Δ_A`). Even better, **you can run `Codex` / `Claude Code` in *My Space* while `Skydive` edits and tests the exact same `/workspace` repository in *Agent Space* simultaneously**—zero `git index.lock` contention, zero dirty-worktree collisions, and clean 1-click 3-way merge when both finish.
+
+### Why Not Just Use a Remote Cloud Sandbox?
+
+Moving a computer-use agent to a remote cloud VM avoids local cursor theft, but breaks daily productivity because **a remote cloud VM is cut off from your machine's live context**: it has none of your local `/workspace` files (forcing tedious uploads/downloads), cannot reach your localhost services or corporate intranet/VPN, and shares none of your authenticated browser sessions (forcing repeated logins, 2FA friction, or risky cookie exports). ParallaxOS runs **locally on the same host & network**: `/workspace` is shared instantly via zero-copy CoW, and whenever an app inside `Agent Space` needs login/SSO/2FA/PIN approval, you **0ms-swipe into `Takeover` mode, authenticate once in-place without exposing credentials to the model, and swipe back**.
+
 ### Existing OS vs. Next-Gen Post-AGI OS (`ParallaxOS`)
 
 | Capability / Guarantee | Traditional Desktop OS<br/><sub>(macOS / Windows / Linux + Local Agent)</sub> | Disconnected Cloud VM<br/><sub>(Remote Browser / Container Sandbox)</sub> | **ParallaxOS `v0.0.1`**<br/><sub>(Post-AGI Dual-Principal OS)</sub> |
 | :--- | :---: | :---: | :---: |
 | **Zero Cursor & Keyboard Focus Theft** | ❌<br/><sub>Agent hijacks active window & typing</sub> | ✅<br/><sub>Separate remote VM</sub> | ✅<br/><sub>Independent Wayland desktops (`V_H` ⊥ `V_A`)</sub> |
-| **Live Shared `/workspace` Lock-Free Parallel Read** | ✅<br/><sub>Same local filesystem</sub> | ❌<br/><sub>Manual upload / sync required</sub> | ✅<br/><sub>Zero-copy immutable `Base(Eₖ)` snapshot</sub> |
+| **Shared Local Files, Intranet & In-Place Login Context** | ✅<br/><sub>Same local machine & network</sub> | ❌<br/><sub>No local files/VPN; tedious re-login & sync</sub> | ✅<br/><sub>Zero-copy `/workspace` + 0ms `Takeover` auth</sub> |
+| **Native Foreground `Codex` / `Claude Code` + Parallel CUA** | ❌<br/><sub>Dirty worktree & `git index.lock` collisions</sub> | ❌<br/><sub>Split across local CLI vs. remote VM</sub> | ✅<br/><sub>`Codex/cc` in `Δ_H` + `Skydive` in `Δ_A` in parallel</sub> |
+| **Live Shared `/workspace` Lock-Free Parallel Read** | ✅<br/><sub>Same local filesystem</sub> | ❌<br/><sub>Manual upload / download required</sub> | ✅<br/><sub>Zero-copy immutable `Base(Eₖ)` snapshot</sub> |
 | **Concurrent Writes to the Same File + 3-Way Merge** | ❌<br/><sub>Race conditions & overwritten drafts</sub> | ❌<br/><sub>Divergent remote copies</sub> | ✅<br/><sub>Isolated `Δ_H` / `Δ_A` FUSE branches + 1-click merge</sub> |
 | **`< 1 ms` Instant Rollback on Agent `rm -rf`** | ❌<br/><sub>Permanent local data loss</sub> | ❌<br/><sub>Slow full-VM snapshot restore</sub> | ✅<br/><sub>`0.48 ms` `Δ_A` discard; Human files untouched</sub> |
 | **macOS-Style 30fps Live PiP & 0ms Space Swipe** | ❌<br/><sub>Single shared screen</sub> | ❌<br/><sub>External web tab / reconnect lag</sub> | ✅<br/><sub>Dual hot streams + `translate3d` Space track</sub> |
 | **Wire-Level Read-Only `PEEK` & Atomic `TAKEOVER`** | ❌<br/><sub>Human & Agent fight over one mouse</sub> | ❌<br/><sub>No OS-level `Seat_A` lease gate</sub> | ✅<br/><sub>RFB 3.8 packet gate freezes Agent on Takeover</sub> |
-| **Kernel Screen Privacy (No Snooping on Human Screen)** | ❌<br/><sub>Agent can screenshot private notifications</sub> | ✅<br/><sub>No host display access</sub> | ✅<br/><sub>`wayland-human` unmounted in `bwrap` Realm</sub> |
-| **Private `~/.ssh` & Raw LLM API Key Shielding** | ❌<br/><sub>Readable by prompt-injected shell</sub> | ❌<br/><sub>Keys often passed in sandbox `ENV`</sub> | ✅<br/><sub>`tmpfs` masking + OS-side Credential Proxy</sub> |
+| **Kernel Screen Privacy & `~/.ssh` / Raw API Key Shield** | ❌<br/><sub>Readable/screenshottable by local agent</sub> | ⚠️<br/><sub>Host safe, but keys often injected into VM `ENV`</sub> | ✅<br/><sub>`bwrap` unmounts `wayland-human` + OS Key Proxy</sub> |
 
 ---
 

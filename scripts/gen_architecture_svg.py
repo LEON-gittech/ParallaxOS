@@ -53,8 +53,8 @@ def build_svg(lang: str) -> str:
         "t2_h_hdr": "人类主体域 P_H · UID 1001" if zh else "HUMAN PRINCIPAL REALM · P_H (UID 1001)",
         "h1_t": "独立无头 Wayland 合成器 V_H" if zh else "Isolated Headless Wayland V_H",
         "h1_s": "sway (wayland-human) + wayvnc :5901",
-        "h2_t": "日常办公应用与独立会话" if zh else "Daily Desktop Apps & Session",
-        "h2_s": "备忘录 (/workspace) · 独立 D-Bus 与剪贴板" if zh else "Notes (/workspace) · Private D-Bus & Clipboard",
+        "h2_t": "人类桌面应用与协同 AI Harness" if zh else "Human Apps & Co-Pilot Harnesses",
+        "h2_s": "备忘录 · Codex / Claude Code (直接读写 Δ_H)" if zh else "Notes · Codex / Claude Code CLI (on Δ_H)",
         "h3_t": "私人机密主目录 (/home/human)" if zh else "Private Human Vault (/home/human)",
         "h3_s": ".ssh/id_rsa 私钥 · 私人机密文档 (0700)" if zh else ".ssh/id_rsa · Confidential Notes (mode 0700)",
         # Tier 2 Center (Control Spine)

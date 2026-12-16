@@ -28,18 +28,34 @@
 
 **ParallaxOS (`v0.0.1`)** 基于轻量级 **Debian 12 Minimal** 内核原语，首次在操作系统层面把 **「人（`P_H`）」与「Agent（`P_A`）」拆分为两个一等隔离主体**：各自拥有独立的 `1440×900` Wayland 合成器视窗（**我的桌面 `V_H`** 与 **Agent 桌面 `V_A`**），共享同一份 **无锁并行读 + MVCC 写时复制（Copy-on-Write）并行写** 的 `/workspace`，并以类似 **macOS 多桌面（Spaces）+ 实时画中画（PiP）** 的直觉交互呈现。
 
+<p align="center">
+  <img src="./assets/collaboration_vision_cn.svg" width="100%" alt="ParallaxOS 后 AGI 时代人机并行协作高阶范式示意图" />
+</p>
+
+### 显式的 AI 角色边界：人类侧协同 Harness（`Codex` / `Claude Code`）vs. 后台自主桌面 Agent（`Skydive`）
+
+ParallaxOS **并不是把所有 AI 工具都赶出人类的工作区**，而是在操作系统层面首次对两类截然不同的 AI 形态做出了显式划分：
+
+- **人类侧协同 Harness（`Codex`、`Claude Code / cc`、IDE Copilot）→ 继续留在「我的桌面（`P_H`）」**：这类终端与编辑器工具本质上是**人类意图与双手的延伸**（不会抢夺 GUI 鼠标焦点，也不会后台乱点网页），因此原汁原味地运行在你的主桌面与完整开发工具链中，直接读写人类分支 `Base(Eₖ) + Δ_H`。
+- **后台自主桌面 Agent（`Skydive` / `localdive` 等全 GUI Computer-Use Agent）→ 隔离在「Agent 桌面（`P_A`）」**：需要自主操控浏览器、点击桌面软件、长程异步执行的 Agent 运行在 `bwrap` 沙盒保护的 `Base(Eₖ) + Δ_A` 分支中。更重要的是，**你可以在「我的桌面」用 `Codex` / `Claude Code` 改代码的同时，让 `Skydive` 在「Agent 桌面」对同一个 `/workspace` 仓库并行跑测试、查文档或改另一模块**——彻底告别 `git index.lock` 锁冲突与脏工作区互相踩踏，完成后一键三方合并。
+
+### 为什么「远端云沙盒」解决不了日常办公痛点？
+
+把 Agent 丢进远端云虚拟机虽然不抢本地鼠标，但在真实日常工作里极其割裂：**远端云沙盒完全不具备你本地电脑的 Context**——既没有本地文件与代码库（每次都要手动打包上传/下载），也连不上你的 `localhost` 服务与公司内网/VPN，更不共享本地登录态与权限（每次都要重新扫码登录、过 2FA，甚至被迫把敏感 Cookie 导出到云端）。而 ParallaxOS 运行在**同一台宿主与同一网络环境**：`/workspace` 零拷贝直通共享；当 `Agent 桌面` 里的企业系统需要登录鉴权、SSO 或审批码时，你只需 **0ms 横滑切入 `Takeover` 模式亲手完成一次原位登录/授权（无需把密码或 Cookie 暴露给模型）**，再滑回主桌面即可。
+
 ### 传统操作系统 vs. 下一代后 AGI 操作系统（`ParallaxOS`）
 
 | 核心维度 / 系统保障 | 传统桌面操作系统<br/><sub>（macOS / Windows / 常规 Linux 本地跑 Agent）</sub> | 割裂的远端云沙盒<br/><sub>（独立远程虚拟机 / 云浏览器容器）</sub> | **ParallaxOS `v0.0.1`**<br/><sub>（后 AGI 双主体并行操作系统）</sub> |
 | :--- | :---: | :---: | :---: |
 | **零鼠标争抢与零键盘焦点劫持** | ❌<br/><sub>Agent 弹窗/点击直接打断你的输入</sub> | ✅<br/><sub>运行在远端独立机器</sub> | ✅<br/><sub>双独立 Wayland 合成器（`V_H` ⊥ `V_A`）</sub> |
-| **同一 `/workspace` 零拷贝无锁并行读** | ✅<br/><sub>共享本地磁盘目录</sub> | ❌<br/><sub>需手动上传 / 同步文件</sub> | ✅<br/><sub>共享不可变基线快照 `Base(Eₖ)`</sub> |
+| **本地文件、内网环境与原位登录态 Context 共享** | ✅<br/><sub>天然具备本地文件与网络权限</sub> | ❌<br/><sub>无本地文件/内网，反复传文件与重新登录</sub> | ✅<br/><sub>零拷贝共享 `/workspace` + 0ms 横滑原位授权</sub> |
+| **主桌面跑 `Codex` / `Claude Code` + 后台并行跑 GUI Agent** | ❌<br/><sub>共用脏工作区，易撞 `git index.lock` 与覆盖</sub> | ❌<br/><sub>本地 CLI 与远端沙盒环境割裂</sub> | ✅<br/><sub>`Codex/cc` 写 `Δ_H` + `Skydive` 写 `Δ_A` 真并行</sub> |
+| **同一 `/workspace` 零拷贝无锁并行读** | ✅<br/><sub>共享本地磁盘目录</sub> | ❌<br/><sub>需手动上传 / 下载同步</sub> | ✅<br/><sub>共享不可变基线快照 `Base(Eₖ)`</sub> |
 | **同一文件双端并行写与一键三方自动合并** | ❌<br/><sub>并发写互相覆盖或文件锁冲突</sub> | ❌<br/><sub>远端副本与本地文件割裂</sub> | ✅<br/><sub>双挂载 FUSE 分支 `Δ_H` / `Δ_A` + 三方合并</sub> |
 | **Agent 误执行 `rm -rf` 毫秒级无损撤回（`< 1 ms`）** | ❌<br/><sub>本地文件直接损毁难以恢复</sub> | ❌<br/><sub>需耗时回滚整机镜像快照</sub> | ✅<br/><sub>`0.48 ms` 秒级丢弃 `Δ_A`，人类原件零受损</sub> |
 | **macOS 级 30fps 实时画中画与 0ms 横滑切桌面** | ❌<br/><sub>人机被迫挤在同一块屏幕</sub> | ❌<br/><sub>独立网页后台，切换重连卡顿</sub> | ✅<br/><sub>双路热流连接 + `translate3d` 丝滑横滑</sub> |
 | **协议级防误触旁观（`PEEK`）与原子接管（`TAKEOVER`）** | ❌<br/><sub>观察与操作混用同一物理鼠标</sub> | ❌<br/><sub>缺乏 OS 层输入租约仲裁</sub> | ✅<br/><sub>RFB 3.8 协议层丢弃误触包，接管即冻结 Agent</sub> |
-| **主屏幕防偷拍内核级隐私保护** | ❌<br/><sub>Agent 截屏即可读取私人聊天与通知</sub> | ✅<br/><sub>无宿主机显示句柄</sub> | ✅<br/><sub>`bwrap` 物理卸载 `wayland-human` 套接字</sub> |
-| **私人 `~/.ssh` 私钥与大模型明文 API Key 屏蔽** | ❌<br/><sub>提示词注入即可读取本地主目录凭据</sub> | ❌<br/><sub>常在容器环境变量中明文注入 Key</sub> | ✅<br/><sub>`tmpfs` 内核遮蔽 + OS 侧回环凭据代理</sub> |
+| **主屏幕防偷拍与 `~/.ssh` 私钥 / 明文 API Key 屏蔽** | ❌<br/><sub>截屏与提示词注入即可读取本地全部隐私</sub> | ⚠️<br/><sub>宿主机安全，但常在云沙盒环境变量塞明文 Key</sub> | ✅<br/><sub>`bwrap` 卸载 `wayland-human` + OS 凭据代理</sub> |
 
 ---
 

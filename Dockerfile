@@ -69,7 +69,9 @@ COPY VERSION /opt/postagi/VERSION
 COPY os /opt/postagi/os
 COPY third_party /opt/postagi/third_party
 
-RUN chmod +x /opt/postagi/os/*.sh && \
+RUN find /opt/postagi -type d -name "__pycache__" -prune -exec rm -rf {} + && \
+    find /opt/postagi -type f -name "*.py[co]" -delete && \
+    chmod +x /opt/postagi/os/*.sh && \
     python3 /opt/postagi/os/gen_wallpapers.py && \
     chmod -R a+rX /opt/postagi
 

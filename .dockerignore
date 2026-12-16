@@ -4,7 +4,10 @@
 demo.html
 assets/
 __pycache__
+**/__pycache__
 *.pyc
+**/*.pyc
+**/*.pyo
 *.qcow2
 *.iso
 README*.md

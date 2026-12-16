@@ -1,0 +1,14 @@
+services:
+  parallaxos:
+    build: .
+    image: leonwang24/parallax-os:v0.0.1
+    container_name: parallax-os
+    privileged: true
+    shm_size: "1gb"
+    ports:
+      - "8080:8080"
+    environment:
+      PARALLAX_API_KEY: "${PARALLAX_API_KEY:-}"
+      PARALLAX_LLM_API_URL: "${PARALLAX_LLM_API_URL:-https://api.minimaxi.com/anthropic/v1/messages}"
+      PARALLAX_LLM_MODEL: "${PARALLAX_LLM_MODEL:-MiniMax-M2.7}"
+    restart: unless-stopped

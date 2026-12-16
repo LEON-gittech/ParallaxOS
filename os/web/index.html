@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ParallaxOS v0.0.1 — 人机并行桌面操作系统</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- macOS Top Frosted Menu Bar -->
+  <header id="menubar">
+    <div class="menu-left">
+      <span class="brand-mark">ParallaxOS <small class="ver-tag">v0.0.1</small></span>
+      <span id="active-space-app" class="menu-app">备忘录</span>
+      <span class="menu-link" onclick="openSpotlight()">差旅助手</span>
+      <span class="menu-link" onclick="openSheet('sync')">文档同步</span>
+      <span class="menu-link" onclick="openSheet('privacy')">隐私隔离</span>
+    </div>
+
+    <!-- Connected Segmented Space Switcher (macOS Spaces) -->
+    <div class="space-seg" role="tablist" aria-label="桌面空间切换">
+      <button id="seg-human" role="tab" aria-selected="true" class="seg-item active" onclick="switchSpace('human')">
+        我的桌面
+      </button>
+      <button id="seg-agent" role="tab" aria-selected="false" class="seg-item" onclick="switchSpace('agent')">
+        <span>Agent 桌面</span>
+        <span id="agent-dot" class="state-dot idle"></span>
+      </button>
+    </div>
+
+    <div class="menu-right">
+      <button id="activity-capsule" class="menu-capsule" onclick="togglePip()" title="切换右下角 Agent 画中画小窗">
+        <span id="activity-text">Agent 空闲</span>
+      </button>
+      <button id="sync-capsule" class="menu-capsule" onclick="openSheet('sync')">
+        <span>合并改动</span>
+        <span id="sync-count" class="count-pill hidden">0</span>
+      </button>
+      <span id="clock" class="menu-clock">周五 09:42</span>
+    </div>
+  </header>
+
+  <!-- 200vw Hardware-Accelerated Horizontal Space Track (Zero VNC Reconnect Lag) -->
+  <div id="space-viewport">
+    <div id="space-track" class="at-human">
+      <!-- Space 1: Human Desktop (1440x900 native 1:1) -->
+      <section class="space-surface" aria-label="我的桌面">
+        <div id="vnc-human" class="vnc-stage"></div>
+      </section>
+
+      <!-- Space 2: Agent Desktop (1440x900 native 1:1) -->
+      <section class="space-surface" aria-label="Agent 桌面">
+        <div class="agent-space-wrap">
+          <div id="vnc-agent" class="vnc-stage"></div>
+
+          <!-- Live Animated Agent Pointer Overlay when Observing -->
+          <div id="full-agent-cursor" class="agent-pointer hidden">
+            <div class="pointer-ring"></div>
+            <span id="full-agent-label" class="pointer-tag">Agent</span>
+          </div>
+
+          <!-- Read-Only Input Shield while Observing Agent Space -->
+          <div id="agent-observe-shield" class="observe-shield"></div>
+
+          <!-- Top Floating macOS Control Bar inside Agent Space -->
+          <div id="agent-hud-bar" class="agent-hud">
+            <span id="agent-hud-text">正在观察 Agent 桌面（只读，不干扰执行）</span>
+            <button id="btn-take-control" class="hud-primary" onclick="toggleControl()">接管操作</button>
+            <button class="hud-ghost" onclick="switchSpace('human')">返回我的桌面</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- macOS Picture-in-Picture (PiP) Window floating in bottom-right of My Space -->
+  <aside id="pip-window" class="pip-card">
+    <div class="pip-topbar">
+      <span id="pip-status" class="pip-title">Agent 桌面 · 实时画中画</span>
+      <div class="pip-controls">
+        <button class="pip-action" onclick="switchSpace('agent', false)">切过去查看 ↗</button>
+        <button class="pip-close" onclick="togglePip()" title="收起画中画">−</button>
+      </div>
+    </div>
+    <div class="pip-body" onclick="switchSpace('agent', false)">
+      <canvas id="pip-canvas" width="640" height="400"></canvas>
+      <div id="pip-agent-cursor" class="agent-pointer pip-scale hidden">
+        <div class="pointer-ring"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- macOS Notification Banner (Top-Right) -->
+  <aside id="macos-notif" class="notif-banner hidden" role="alert">
+    <div class="notif-icon">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0284c7" stroke-width="2">
+        <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+      </svg>
+    </div>
+    <div class="notif-content">
+      <div id="notif-title" class="notif-title">差旅预订待你确认</div>
+      <div id="notif-body" class="notif-body">已选妥航班与酒店，需本人输入审批码锁单</div>
+      <button class="notif-cta" onclick="acceptTakeoverFromNotif()">切过去输入审批码 →</button>
+    </div>
+  </aside>
+
+  <!-- macOS Spotlight Floating Agent Prompt -->
+  <div id="spotlight-backdrop" class="overlay-backdrop hidden" onclick="if(event.target===this) closeSpotlight()">
+    <div class="spotlight-box" role="dialog" aria-label="Skydive 助手">
+      <div class="spotlight-input-row">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0284c7" stroke-width="2.2">
+          <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+        </svg>
+        <input id="goal-input" type="text" placeholder="交代给 Agent 做的事（在独立 Agent 桌面运行，不抢你的光标与窗口）…" onkeydown="if(event.key==='Enter') submitSpotlight()" />
+        <button class="primary-btn" onclick="submitSpotlight()">交办</button>
+      </div>
+      <div class="spotlight-footer">
+        <button class="suggestion-link" onclick="fillTripPreset()">
+          示例：帮我去差旅网选周五 10:00 前到深圳最划算的航班和会展中心旁酒店，把方案写进拜访计划第二部分
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- macOS Sheet Modal: Workspace Sync & Privacy Isolation -->
+  <div id="sheet-backdrop" class="overlay-backdrop hidden" onclick="if(event.target===this) closeSheet()">
+    <div class="macos-sheet" role="dialog">
+      <div class="sheet-header">
+        <div class="sheet-seg" role="tablist">
+          <button id="sheet-tab-sync" class="sheet-tab active" onclick="openSheet('sync')">并行文档合并</button>
+          <button id="sheet-tab-privacy" class="sheet-tab" onclick="openSheet('privacy')">隐私与系统隔离</button>
+        </div>
+        <button class="sheet-close" onclick="closeSheet()">完成</button>
+      </div>
+
+      <!-- Sync Panel -->
+      <div id="sheet-sync" class="sheet-body">
+        <div class="sheet-intro">
+          <div>
+            <h2 id="sync-heading">工作区文档同步</h2>
+            <p class="sheet-desc">你与 Agent 对同一目录的读写彼此隔离在独立分支，不会发生覆盖或文件锁冲突。</p>
+          </div>
+          <div class="sheet-actions">
+            <button id="btn-merge-all" class="primary-btn" onclick="commitMerge()">一键合并到我的文档</button>
+            <button class="secondary-btn" onclick="revertAgent()">撤回 Agent 改动</button>
+          </div>
+        </div>
+        <div id="sync-file-list" class="sync-list"></div>
+        <div class="safety-drill-row">
+          <span>防误删兜底演练：即便 Agent 在它的桌面误删了整个 `/workspace`，你的文档也不会受损。</span>
+          <button class="text-action" onclick="simulateAgentDelete()">模拟 Agent 误删全部文件</button>
+        </div>
+      </div>
+
+      <!-- Privacy & Isolation Panel -->
+      <div id="sheet-privacy" class="sheet-body hidden">
+        <div class="sheet-intro">
+          <div>
+            <h2>内核级人机隔离保护</h2>
+            <p class="sheet-desc">每一项边界均由 Linux 命名空间、独立 Wayland 合成器与 FUSE 分支强制执行，不依赖提示词自律。</p>
+          </div>
+          <button class="primary-btn" onclick="runIsolationCheck()">实时内核核验</button>
+        </div>
+        <div id="privacy-list" class="privacy-rows"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Floating macOS Glass Dock -->
+  <nav id="dock" aria-label="程序坞">
+    <button class="dock-item" onclick="switchSpace('human')" title="我的桌面 · 备忘录">
+      <span class="dock-icon icon-notes">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#92400e" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>
+        </svg>
+      </span>
+      <span class="dock-label">备忘录</span>
+    </button>
+
+    <button class="dock-item" onclick="openSpotlight()" title="呼出 Skydive 助手 (MiniMax-M4)">
+      <span class="dock-icon icon-agent">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ffffff" stroke-width="2">
+          <path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4L12 3z"/>
+        </svg>
+      </span>
+      <span class="dock-label">Skydive 助手</span>
+    </button>
+
+    <button class="dock-item" onclick="switchSpace(activeSpace === 'human' ? 'agent' : 'human')" title="切换我的桌面 / Agent 桌面 (Alt+A)">
+      <span class="dock-icon icon-spaces">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ffffff" stroke-width="2">
+          <rect x="3" y="5" width="8" height="14" rx="2"/><rect x="13" y="5" width="8" height="14" rx="2"/>
+        </svg>
+      </span>
+      <span class="dock-label">切换桌面</span>
+    </button>
+
+    <button class="dock-item" onclick="openSheet('sync')" title="查看并合并并行文档修改">
+      <span class="dock-icon icon-sync">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ffffff" stroke-width="2">
+          <path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/>
+        </svg>
+        <span id="dock-badge" class="dock-badge hidden">0</span>
+      </span>
+      <span class="dock-label">合并改动</span>
+    </button>
+
+    <button class="dock-item" onclick="openSheet('privacy')" title="隐私与隔离状态">
+      <span class="dock-icon icon-shield">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ffffff" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>
+        </svg>
+      </span>
+      <span class="dock-label">隐私隔离</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast-pill hidden"></div>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

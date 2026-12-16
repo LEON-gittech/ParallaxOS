@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.qcow2
+*.iso
+*.webm
+.env
+secrets/
+api-key
+raw_video/
+.DS_Store

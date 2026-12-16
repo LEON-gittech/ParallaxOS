@@ -1,0 +1,9 @@
+.git
+.github
+assets/demo/*.mp4
+assets/demo/*.png
+__pycache__
+*.pyc
+*.qcow2
+*.iso
+README*.md

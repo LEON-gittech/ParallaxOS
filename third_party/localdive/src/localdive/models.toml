@@ -1,0 +1,159 @@
+[tiny]
+description = "CPU profile for 8 GB RAM; keep only one model active at a time"
+min_ram_gb = 8
+verified = true
+
+[tiny.brain]
+runtime = "ollama"
+model = "qwen3.5:2b"
+vision = true
+verified = true
+
+[tiny.decider]
+runtime = "ollama"
+model = "qwen3.5:2b"
+
+[tiny.eyes]
+runtime = "ollama"
+model = "mertkayacs/deixis-0.8b:q4_k_m"
+adapter = "deixis"
+vision = true
+verified = true
+
+[tiny.stt]
+engine = "sherpa-onnx"
+model = "csukuangfj/sherpa-onnx-moonshine-tiny-en-int8"
+verified = true
+
+[tiny.tts]
+engine = "sherpa-onnx"
+model = "csukuangfj/vits-piper-en_US-lessac-low"
+voice = "en_US-lessac-low"
+verified = true
+
+[balanced]
+description = "Balanced profile for 16 GB RAM"
+min_ram_gb = 16
+verified = true
+
+[balanced.brain]
+runtime = "ollama"
+model = "qwen3.5:4b"
+vision = true
+verified = true
+
+[balanced.decider]
+runtime = "ollama"
+model = "qwen3.5:4b"
+
+[balanced.eyes]
+runtime = "ollama"
+model = "mertkayacs/deixis-4b:q4_k_m"
+adapter = "deixis"
+vision = true
+verified = true
+
+[balanced.stt]
+engine = "sherpa-onnx"
+model = "csukuangfj/sherpa-onnx-moonshine-base-en-int8"
+verified = true
+
+[balanced.tts]
+engine = "sherpa-onnx"
+model = "csukuangfj/kokoro-int8-multi-lang-v1_1"
+voice = "af_heart"
+verified = true
+
+[max]
+description = "Large profile for a 24 GB GPU or Apple Silicon with 32 GB RAM"
+min_ram_gb = 16
+min_gpu_gb = 24
+verified = true
+
+[max.brain]
+runtime = "ollama"
+model = "qwen3.5:27b"
+vision = true
+verified = true
+
+[max.decider]
+runtime = "ollama"
+model = "qwen3.5:27b"
+
+[max.eyes]
+runtime = "ollama"
+model = "mertkayacs/deixis-4b:q4_k_m"
+adapter = "deixis"
+vision = true
+verified = true
+
+[max.stt]
+engine = "sherpa-onnx"
+model = "csukuangfj/sherpa-onnx-moonshine-base-en-int8"
+verified = true
+
+[max.tts]
+engine = "sherpa-onnx"
+model = "csukuangfj/kokoro-int8-multi-lang-v1_1"
+voice = "af_heart"
+verified = true
+
+[hermes]
+description = "Nous Research Hermes brain with Deixis eyes"
+min_ram_gb = 16
+verified = true
+
+[hermes.brain]
+runtime = "ollama"
+model = "hermes3:8b"
+vision = false
+verified = true
+
+[hermes.decider]
+runtime = "ollama"
+model = "hermes3:8b"
+
+[hermes.eyes]
+runtime = "ollama"
+model = "mertkayacs/deixis-4b:q4_k_m"
+adapter = "deixis"
+vision = true
+verified = true
+
+[hermes.stt]
+engine = "sherpa-onnx"
+model = "csukuangfj/sherpa-onnx-moonshine-base-en-int8"
+verified = true
+
+[hermes.tts]
+engine = "sherpa-onnx"
+model = "csukuangfj/kokoro-int8-multi-lang-v1_1"
+voice = "af_heart"
+verified = true
+
+[deciders.deem-4b]
+runtime = "ollama"
+model = "mertkayacs/deem-4b"
+calibration = "builtin:deem-4b"
+
+[deciders.karar-4b]
+runtime = "ollama"
+model = "mertkayacs/karar-4b"
+calibration = "builtin:karar-4b"
+
+[deciders.wahler-4b]
+runtime = "ollama"
+model = "mertkayacs/wahler-4b"
+calibration = "builtin:wahler-4b"
+
+[deciders."qwen3.5-0.8b"]
+runtime = "ollama"
+model = "qwen3.5:0.8b"
+
+[deciders."qwen3.5-2b"]
+runtime = "ollama"
+model = "qwen3.5:2b"
+
+[deciders."qwen3.5-4b"]
+runtime = "ollama"
+model = "qwen3.5:4b"

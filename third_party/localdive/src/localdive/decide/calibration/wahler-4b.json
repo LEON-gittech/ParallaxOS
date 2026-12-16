@@ -1,0 +1,21 @@
+{
+  "temperatures": {
+    "default": 1.1,
+    "noul": 1.1009,
+    "choice": 1.0995,
+    "score": 1.101,
+    "noul:en": 1.0343,
+    "choice:en": 1.0595,
+    "score:en": 1.1096,
+    "choice:tr": 1.1294,
+    "noul:tr": 1.084,
+    "choice:de": 1.1128,
+    "noul:de": 1.2321
+  },
+  "auto_threshold": {
+    "choice": 0.25,
+    "noul": 0.0,
+    "score": 0.0
+  },
+  "fitted_on": "JevAlt held-out decision data, 3224 rows"
+}

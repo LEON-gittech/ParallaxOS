@@ -42,7 +42,7 @@ WEB_DIR = Path(__file__).resolve().parent / "web"
 NOVNC_DIR = Path("/opt/postagi/novnc")
 API_KEY_PATH = Path(os.environ.get("PARALLAX_API_KEY_FILE", "/etc/postagi/secrets/api-key"))
 UPSTREAM_LLM_URL = os.environ.get("PARALLAX_LLM_API_URL", "https://api.minimaxi.com/anthropic/v1/messages")
-DEFAULT_LLM_MODEL = os.environ.get("PARALLAX_LLM_MODEL", "MiniMax-M2.7")
+DEFAULT_LLM_MODEL = os.environ.get("PARALLAX_LLM_MODEL", "MiniMax-M4")
 COW_CTRL_URL = os.environ.get("PARALLAX_COW_CTRL_URL", "http://127.0.0.1:18081")
 
 VH_VNC_PORT = 5901

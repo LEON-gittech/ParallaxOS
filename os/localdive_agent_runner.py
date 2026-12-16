@@ -311,7 +311,7 @@ class MiniMaxAnthropicBrain(Brain):
         timeout: float = 90.0,
     ) -> None:
         self.proxy_url = proxy_url
-        self.model = model
+        self.model = "MiniMax-M4" if model.strip().lower() == "minimax-m4" else model
         self.vision = True
         self.client = httpx.Client(timeout=timeout, trust_env=False)
 
@@ -599,7 +599,7 @@ def main() -> None:
     ap.add_argument("--goal", required=True)
     ap.add_argument("--max-steps", type=int, default=10)
     ap.add_argument("--arbiter", default="http://127.0.0.1:8080")
-    ap.add_argument("--model", default=os.environ.get("PARALLAX_LLM_MODEL", "MiniMax-M2.7"))
+    ap.add_argument("--model", default=os.environ.get("PARALLAX_LLM_MODEL", "MiniMax-M4"))
     ap.add_argument("--vnc-port", type=int, default=5902)
     ap.add_argument("--vnc-unix", default="")
     ap.add_argument("--allow-risky", action="store_true")

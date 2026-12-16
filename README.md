@@ -86,7 +86,7 @@ docker run -d --name parallax-os \
   -p 8080:8080 \
   -e PARALLAX_API_KEY="your-anthropic-or-minimax-api-key" \
   -e PARALLAX_LLM_API_URL="https://api.minimaxi.com/anthropic/v1/messages" \
-  -e PARALLAX_LLM_MODEL="MiniMax-M2.7" \
+  -e PARALLAX_LLM_MODEL="MiniMax-M4" \
   leonwang24/parallax-os:v0.0.1
 ```
 

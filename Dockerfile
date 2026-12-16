@@ -10,7 +10,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
     LANG=C.UTF-8 \
     LC_ALL=C.UTF-8 \
     PARALLAX_LLM_API_URL="https://api.minimaxi.com/anthropic/v1/messages" \
-    PARALLAX_LLM_MODEL="MiniMax-M2.7"
+    PARALLAX_LLM_MODEL="MiniMax-M4"
 
 ARG APT_MIRROR=""
 ARG PIP_INDEX_URL="https://pypi.org/simple"

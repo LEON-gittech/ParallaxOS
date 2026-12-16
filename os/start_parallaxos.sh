@@ -92,7 +92,7 @@ done
 # 2. Start ParallaxOS View Arbiter & Desktop Apps Server (:8080)
 setsid nohup env \
   PARALLAX_LLM_API_URL="${PARALLAX_LLM_API_URL:-https://api.minimaxi.com/anthropic/v1/messages}" \
-  PARALLAX_LLM_MODEL="${PARALLAX_LLM_MODEL:-MiniMax-M2.7}" \
+  PARALLAX_LLM_MODEL="${PARALLAX_LLM_MODEL:-MiniMax-M4}" \
   python3 /opt/postagi/os/arbiter_server.py \
   >"$LOG_DIR/arbiter.log" 2>&1 </dev/null &
 

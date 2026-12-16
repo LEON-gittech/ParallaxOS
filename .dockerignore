@@ -1,7 +1,8 @@
 .git
 .github
-assets/demo/*.mp4
-assets/demo/*.png
+.nojekyll
+demo.html
+assets/
 __pycache__
 *.pyc
 *.qcow2

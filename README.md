@@ -12,7 +12,7 @@
 [![DockerHub](https://img.shields.io/badge/dockerhub-leonwang24%2Fparallax--os%3Av0.0.1-2496ed?style=flat-square)](https://hub.docker.com/r/leonwang24/parallax-os)
 [![Agent Runtime](https://img.shields.io/badge/CUA-Open--Source%20Skydive%20(localdive)-d97706?style=flat-square)](./third_party/localdive)
 
-[**English**](./README.md) · [**简体中文**](./README_CN.md) · [**Full Demo Video (MP4 w/ Audio)**](./assets/demo/parallaxos_v0.0.1_demo.mp4)
+[**English**](./README.md) · [**简体中文**](./README_CN.md) · [**▶ Watch Full HD Demo (with Audio)**](https://leon-gittech.github.io/ParallaxOS/demo.html)
 
 </div>
 
@@ -32,7 +32,13 @@ Real-time streaming Computer-Use Agents (such as OpenAI Skydive and open-source 
 
 ## Live Everyday Workflow Demo (`v0.0.1`)
 
-> **Full 58.6s 1440×900 30fps Demo Video (with seamless background soundtrack)**: [`assets/demo/parallaxos_v0.0.1_demo.mp4`](./assets/demo/parallaxos_v0.0.1_demo.mp4)
+<p align="center">
+  <a href="https://leon-gittech.github.io/ParallaxOS/demo.html" title="Click to play full 1440×900 30fps video with audio">
+    <img src="./assets/demo/parallaxos_preview.gif" width="100%" alt="ParallaxOS v0.0.1 Live Demo — Click to Play Full HD Video with Audio" />
+  </a>
+  <br/>
+  <sub><b>▶ Click the live video above</b> to launch the full <code>1440×900</code> 30fps streaming HTML5 player with soundtrack</sub>
+</p>
 
 | 1. Delegate via Spotlight in *My Space* | 2. True Concurrent Work + 30fps Live PiP |
 | :---: | :---: |
@@ -52,45 +58,9 @@ Real-time streaming Computer-Use Agents (such as OpenAI Skydive and open-source 
 
 ## Core OS Architecture
 
-```mermaid
-flowchart TB
-    subgraph Shell["macOS-Style ParallaxOS Desktop Shell (:8080)"]
-        Menu["Frosted Menu Bar · Segmented Space Switcher [My Space | Agent Space]"]
-        Swipe["200vw 60fps Hardware-Accelerated Space Track + 30fps Corner PiP"]
-        SyncUI["MVCC 3-Way Diff & 1-Click Merge / <1ms Rollback Sheet"]
-    end
-
-    subgraph Arbiter["ParallaxOS Control Plane & Protocol View Arbiter"]
-        RFBGate["RFB 3.8 Wire-Level Input Gate (DETACHED / PEEK / TAKEOVER)"]
-        CredProxy["OS Credential Proxy (/internal/llm/v1/messages · Raw API Key Masked)"]
-    end
-
-    subgraph HumanRealm["Human Principal Realm (P_H · UID 1001)"]
-        VH["Headless Sway Compositor V_H (wayland-human · 1440x900) + wayvnc :5901"]
-        HSecrets["Private Home /home/human (.ssh, confidential docs)"]
-    end
-
-    subgraph AgentRealm["Agent Principal Realm (P_A · UID 1002 · bubblewrap PID/IPC/Mount Sandbox)"]
-        VA["Headless Sway Compositor V_A (wayland-agent · 1440x900) + wayvnc :5902"]
-        Skydive["Open-Source Skydive Runner (localdive + Vision CUA + CoW Shell)"]
-    end
-
-    subgraph CoW["PostAGI-CoWFS (Dual-Mount FUSE3 MVCC Workspace :18081)"]
-        Base["Immutable Epoch Snapshot Base(E_k)"]
-        DH["Human Branch: Base(E_k) + Δ_H (/workspace in P_H)"]
-        DA["Agent Branch: Base(E_k) + Δ_A (/workspace in P_A)"]
-    end
-
-    Swipe <-->|"Full R/W WS"| VH
-    Swipe <-->|"Gated WS"| RFBGate
-    RFBGate <-->|"Read-Only in PEEK / R/W in TAKEOVER"| VA
-    Skydive -->|"grim capture + RFB Seat_A lease"| VA
-    Skydive -->|"Keyless Loopback"| CredProxy
-    VH --> DH
-    Skydive --> DA
-    Base --- DH
-    Base --- DA
-```
+<p align="center">
+  <img src="./assets/architecture.svg" width="100%" alt="ParallaxOS v0.0.1 Dual-Principal Desktop OS Architecture" />
+</p>
 
 ### Four First-Class Post-AGI OS Primitives
 

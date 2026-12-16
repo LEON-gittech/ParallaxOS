@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ParallaxOS v0.0.1 — Full 1440×900 Live Workflow Demo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      background: radial-gradient(circle at 50% 0%, #1e293b 0%, #090d16 70%);
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", Inter, system-ui, sans-serif;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px;
+    }
+    .hdr {
+      width: min(1240px, 96vw);
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .brand { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand span { color: #38bdf8; font-size: 13px; margin-left: 6px; }
+    .links { display: flex; gap: 12px; }
+    .btn {
+      text-decoration: none; color: #e2e8f0; font-size: 13.5px; font-weight: 600;
+      padding: 7px 14px; border-radius: 999px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+    }
+    .btn:hover { background: rgba(56,189,248,0.2); border-color: #38bdf8; }
+    .stage {
+      width: min(1240px, 96vw);
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.14);
+      background: #0f172a;
+    }
+    video { width: 100%; height: auto; display: block; }
+    .caption {
+      margin-top: 12px; font-size: 13.5px; color: #94a3b8; text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <div class="brand">ParallaxOS <span>v0.0.1 · 1440×900 30fps Live Demo (with Audio)</span></div>
+    <div class="links">
+      <a class="btn" href="https://github.com/LEON-gittech/ParallaxOS">GitHub Repository ↗</a>
+      <a class="btn" href="https://hub.docker.com/r/leonwang24/parallax-os">DockerHub Image ↗</a>
+    </div>
+  </div>
+  <div class="stage">
+    <video id="player" controls autoplay playsinline poster="./assets/demo/03_parallel_write_and_pip.png">
+      <source src="./assets/demo/parallaxos_v0.0.1_demo.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="caption">Click the speaker icon or press Space if your browser muted initial autoplay · BGM: Jonah Marais &amp; CASTLE. — SLOW MOTION (CASTLE. Remix)</div>
+</body>
+</html>

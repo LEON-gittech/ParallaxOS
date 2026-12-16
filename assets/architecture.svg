@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-label="ParallaxOS v0.0.1 — Dual-Principal Desktop OS Architecture">
+  <defs>
+    <filter id="cardShadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- Self-contained Studio Canvas (crisp on both GitHub Light and Dark themes) -->
+  <rect x="4" y="4" width="1192" height="752" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Top Header & Semantic Role Legend -->
+  <text x="32" y="43" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="18.5" font-weight="800" fill="#0F172A" letter-spacing="-0.3">ParallaxOS v0.0.1 — Dual-Principal Desktop OS Architecture</text>
+
+  <g transform="translate(580, 23)">
+    <rect x="0" y="0" width="144" height="26" rx="13" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.3"/>
+    <circle cx="14" cy="13" r="4.5" fill="#0284C7"/>
+    <text x="25" y="17.5" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="11.5" font-weight="700" fill="#0369A1">Human Realm (P_H)</text>
+
+    <rect x="152" y="0" width="130" height="26" rx="13" fill="#F8FAFC" stroke="#475569" stroke-width="1.3"/>
+    <circle cx="166" cy="13" r="4.5" fill="#334155"/>
+    <text x="177" y="17.5" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="11.5" font-weight="700" fill="#1E293B">OS Control Spine</text>
+
+    <rect x="290" y="0" width="156" height="26" rx="13" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5" stroke-dasharray="4 2.5"/>
+    <circle cx="304" cy="13" r="4.5" fill="#D97706"/>
+    <text x="315" y="17.5" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="11.5" font-weight="700" fill="#B45309">bwrap Sandbox (P_A)</text>
+
+    <rect x="454" y="0" width="136" height="26" rx="13" fill="#ECFDF5" stroke="#059669" stroke-width="1.3"/>
+    <circle cx="468" cy="13" r="4.5" fill="#059669"/>
+    <text x="479" y="17.5" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="11.5" font-weight="700" fill="#047857">MVCC CoW Storage</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- TIER 1: macOS-Style ParallaxOS Desktop Shell (:8080)                  -->
+  <!-- ===================================================================== -->
+  <g filter="url(#cardShadow)">
+    <rect x="32" y="68" width="1136" height="132" rx="16" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6"/>
+  </g>
+  <rect x="33" y="69" width="1134" height="38" rx="15" fill="#EEF2F7"/>
+  <line x1="32" y1="107" x2="1168" y2="107" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- macOS Traffic Lights -->
+  <circle cx="54" cy="88" r="5.5" fill="#FF5F57"/>
+  <circle cx="72" cy="88" r="5.5" fill="#FEBC2E"/>
+  <circle cx="90" cy="88" r="5.5" fill="#28C840"/>
+  <text x="110" y="93" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="14.5" font-weight="800" fill="#0F172A">macOS-Style Unified Desktop Shell (:8080)</text>
+
+  <!-- Segmented Space Switcher in Top Bar -->
+  <rect x="780" y="75" width="368" height="26" rx="8" fill="#CBD5E1"/>
+  <rect x="783" y="77.5" width="180" height="21" rx="6" fill="#FFFFFF"/>
+  <text x="873" y="92" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12" font-weight="700" fill="#0369A1">My Space · V_H</text>
+  <circle cx="988" cy="88" r="4" fill="#059669"/>
+  <text x="1062" y="92" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12" font-weight="700" fill="#1E293B">Agent Space · V_A</text>
+
+  <!-- Tier 1 Sub-cards aligned with the 3 vertical columns (centers: 204, 600, 996) -->
+  <rect x="52" y="119" width="304" height="68" rx="11" fill="#FFFFFF" stroke="#38BDF8" stroke-width="1.6"/>
+  <text x="204" y="146" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="14.5" font-weight="800" fill="#0369A1">My Space (1440×900 Native 1:1)</text>
+  <text x="204" y="170" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12.5" font-weight="600" fill="#0F172A">Exclusive Human Focus · Zero Cursor Theft</text>
+
+  <rect x="424" y="119" width="352" height="68" rx="11" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
+  <text x="600" y="146" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="14.5" font-weight="800" fill="#0F172A">60fps Space Swipe &amp; Sync Sheet</text>
+  <text x="600" y="170" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12.5" font-weight="600" fill="#334155">0ms Reconnect · 3-Way Diff &amp; &lt;1ms Rollback</text>
+
+  <rect x="844" y="119" width="304" height="68" rx="11" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="996" y="146" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="14.5" font-weight="800" fill="#B45309">30fps Live PiP &amp; Takeover Banner</text>
+  <text x="996" y="170" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12.5" font-weight="600" fill="#0F172A">Live Corner Mirror · Spotlight Task Prompt</text>
+
+  <!-- ===================================================================== -->
+  <!-- CORRIDOR 1 -> 2 (y = 200 .. 258)                                      -->
+  <!-- ===================================================================== -->
+  <!-- Left: Shell <-> Human V_H -->
+  <line x1="204" y1="204" x2="204" y2="253" stroke="#0284C7" stroke-width="2.4" marker-start="url(#arrBlue)" marker-end="url(#arrBlue)"/>
+  <rect x="99.0" y="216.0" width="210" height="26" rx="13" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.5"/><text x="204.0" y="233.5" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12.5" font-weight="700" fill="#0369A1">Direct R/W WebSocket RFB</text>
+
+  <!-- Center: Shell <-> Control Spine -->
+  <line x1="600" y1="204" x2="600" y2="253" stroke="#334155" stroke-width="2.4" marker-start="url(#arrSlate)" marker-end="url(#arrSlate)"/>
+  <rect x="489.0" y="216.0" width="222" height="26" rx="13" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/><text x="600.0" y="233.5" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12.5" font-weight="700" fill="#0F172A">Mode &amp; Sync REST / Events WS</text>
+
+  <!-- Right: Shell PiP/Takeover <-> RFB Arbiter (clean orthogonal dogleg into Control Spine top-right!) -->
+  <path d="M 996 204 L 996 229 L 732 229 L 732 253" fill="none" stroke="#D97706" stroke-width="2.4" marker-start="url(#arrAmber)" marker-end="url(#arrAmber)"/>
+  <rect x="788.0" y="216.0" width="216" height="26" rx="13" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/><text x="896.0" y="233.5" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12.5" font-weight="700" fill="#B45309">Arbiter-Gated V_A Stream</text>
+
+  <!-- ===================================================================== -->
+  <!-- TIER 2: Dual Principal Realms + OS Control & Security Spine           -->
+  <!-- ===================================================================== -->
+
+  <!-- LEFT COLUMN (x=32..376, w=344): Human Principal Realm P_H -->
+  <g filter="url(#cardShadow)">
+    <rect x="32" y="258" width="344" height="292" rx="16" fill="#F0F9FF" stroke="#0284C7" stroke-width="2"/>
+  </g>
+  <rect x="33" y="259" width="342" height="36" rx="15" fill="#E0F2FE"/>
+  <text x="204" y="282" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="13" font-weight="800" fill="#0369A1" letter-spacing="0.3">HUMAN PRINCIPAL REALM · P_H (UID 1001)</text>
+
+  <rect x="50" y="308" width="308" height="68" rx="11" fill="#FFFFFF" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="204" y="335" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="14.5" font-weight="800" fill="#0F172A">Isolated Headless Wayland V_H</text>
+  <text x="204" y="358" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace' font-size="12.5" font-weight="600" fill="#0369A1">sway (wayland-human) + wayvnc :5901</text>
+
+  <rect x="50" y="388" width="308" height="68" rx="11" fill="#FFFFFF" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="204" y="415" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="14.5" font-weight="800" fill="#0F172A">Daily Desktop Apps &amp; Session</text>
+  <text x="204" y="438" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12.5" font-weight="600" fill="#0369A1">Notes (/workspace) · Private D-Bus &amp; Clipboard</text>
+
+  <rect x="50" y="468" width="308" height="66" rx="11" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+  <text x="204" y="495" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="14" font-weight="800" fill="#0369A1">Private Human Vault (/home/human)</text>
+  <text x="204" y="518" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace' font-size="12" font-weight="600" fill="#0F172A">.ssh/id_rsa · Confidential Notes (mode 0700)</text>
+
+  <!-- CENTER COLUMN (x=414..786, w=372): ParallaxOS Control & Security Spine -->
+  <g filter="url(#cardShadow)">
+    <rect x="414" y="258" width="372" height="292" rx="16" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+  </g>
+  <rect x="415" y="259" width="370" height="36" rx="15" fill="#E2E8F0"/>
+  <text x="600" y="282" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="13" font-weight="800" fill="#0F172A" letter-spacing="0.3">PARALLAXOS CONTROL &amp; SECURITY SPINE</text>
+
+  <!-- Box C1: RFB 3.8 Wire-Level View Arbiter -->
+  <rect x="432" y="308" width="336" height="80" rx="11" fill="#FFFFFF" stroke="#475569" stroke-width="1.6"/>
+  <text x="600" y="331" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="14.5" font-weight="800" fill="#0F172A">Wire-Level RFB 3.8 View Arbiter</text>
+  <text x="600" y="353" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12.2" font-weight="700" fill="#0369A1">PEEK: Drops Key, Pointer &amp; Clipboard Packets</text>
+  <text x="600" y="373" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12.2" font-weight="700" fill="#047857">TAKEOVER: Freezes Agent Seat_A Input Lease</text>
+
+  <!-- Box C2: OS Credential Proxy -->
+  <rect x="432" y="398" width="336" height="76" rx="11" fill="#FFFFFF" stroke="#475569" stroke-width="1.6"/>
+  <text x="600" y="421" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="14.5" font-weight="800" fill="#0F172A">OS LLM Credential Proxy</text>
+  <text x="600" y="442" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12.2" font-weight="600" fill="#334155">Injects API Key Outside Sandbox (/etc/postagi)</text>
+  <text x="600" y="461" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace' font-size="11.8" font-weight="700" fill="#B45309">Loopback /internal/llm/v1/messages -&gt; LLM</text>
+
+  <!-- Box C3: Hard Kernel Isolation Wall -->
+  <rect x="432" y="486" width="336" height="48" rx="11" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/>
+  <text x="600" y="515" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12.5" font-weight="800" fill="#B91C1C">✕ Kernel Wall: Blocks V_H Capture, ~/.ssh &amp; Raw Key</text>
+
+  <!-- RIGHT COLUMN (x=824..1168, w=344): Agent Principal Realm P_A (bwrap Sandbox) -->
+  <g filter="url(#cardShadow)">
+    <rect x="824" y="258" width="344" height="292" rx="16" fill="#FFFBEB" stroke="#D97706" stroke-width="2.4" stroke-dasharray="7 4"/>
+  </g>
+  <rect x="826" y="260" width="340" height="35" rx="14" fill="#FEF3C7"/>
+  <text x="996" y="282" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12.5" font-weight="800" fill="#B45309" letter-spacing="0.2">AGENT REALM · P_A (UID 1002 · bwrap SANDBOX)</text>
+
+  <rect x="842" y="308" width="308" height="68" rx="11" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="996" y="335" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="14.5" font-weight="800" fill="#0F172A">Isolated Headless Wayland V_A</text>
+  <text x="996" y="358" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace' font-size="12.5" font-weight="600" fill="#B45309">sway (wayland-agent) + wayvnc :5902</text>
+
+  <rect x="842" y="398" width="308" height="68" rx="11" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="996" y="425" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="14.5" font-weight="800" fill="#0F172A">Open-Source Skydive CUA (localdive)</text>
+  <text x="996" y="448" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12.5" font-weight="600" fill="#B45309">grim Screen Capture + Smooth RFB Actuator</text>
+
+  <rect x="842" y="476" width="308" height="58" rx="11" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5"/>
+  <text x="996" y="501" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="14" font-weight="800" fill="#0F172A">Sandboxed Apps &amp; CoW Shell</text>
+  <text x="996" y="522" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12.2" font-weight="600" fill="#B45309">TripDesk Browser · Unshared PID / IPC / /tmp</text>
+
+  <!-- Internal vertical link inside Agent Realm: Skydive (a2) <-> Wayland V_A (a1) -->
+  <line x1="996" y1="395" x2="996" y2="379" stroke="#D97706" stroke-width="2.2" marker-end="url(#arrAmber)"/>
+
+  <!-- Horizontal Bridges between Control Spine (x=768) and Agent Realm (x=842) -->
+  <line x1="772" y1="342" x2="838" y2="342" stroke="#334155" stroke-width="2.3" marker-start="url(#arrSlate)" marker-end="url(#arrSlate)"/>
+  <rect x="769" y="315" width="72" height="20" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/>
+  <text x="805" y="329" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="10.8" font-weight="700" fill="#1E293B">RFB / Lease</text>
+
+  <line x1="838" y1="436" x2="772" y2="436" stroke="#D97706" stroke-width="2.3" marker-end="url(#arrAmber)"/>
+  <rect x="767" y="409" width="76" height="20" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+  <text x="805" y="423" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="10.8" font-weight="700" fill="#B45309">Keyless HTTP</text>
+
+  <!-- ===================================================================== -->
+  <!-- CORRIDOR 2 -> 3 (y = 550 .. 606)                                      -->
+  <!-- ===================================================================== -->
+  <line x1="204" y1="554" x2="204" y2="601" stroke="#059669" stroke-width="2.4" marker-start="url(#arrGreen)" marker-end="url(#arrGreen)"/>
+  <rect x="96.0" y="565.0" width="216" height="26" rx="13" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/><text x="204.0" y="582.5" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12.5" font-weight="700" fill="#047857">Human VFS Mount (/workspace)</text>
+
+  <line x1="600" y1="554" x2="600" y2="601" stroke="#059669" stroke-width="2.4" marker-start="url(#arrGreen)" marker-end="url(#arrGreen)"/>
+  <rect x="484.0" y="565.0" width="232" height="26" rx="13" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/><text x="600.0" y="582.5" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12.5" font-weight="700" fill="#047857">3-Way Merge &amp; Rollback (:18081)</text>
+
+  <line x1="996" y1="554" x2="996" y2="601" stroke="#059669" stroke-width="2.4" marker-start="url(#arrGreen)" marker-end="url(#arrGreen)"/>
+  <rect x="888.0" y="565.0" width="216" height="26" rx="13" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/><text x="996.0" y="582.5" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12.5" font-weight="700" fill="#047857">bwrap Bind Mount (/workspace)</text>
+
+  <!-- ===================================================================== -->
+  <!-- TIER 3: PostAGI-CoWFS (Dual-Mount FUSE3 MVCC Workspace)               -->
+  <!-- ===================================================================== -->
+  <g filter="url(#cardShadow)">
+    <rect x="32" y="606" width="1136" height="134" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  </g>
+  <rect x="33" y="607" width="1134" height="35" rx="15" fill="#D1FAE5"/>
+  <text x="600" y="630" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="14" font-weight="800" fill="#065F46">PostAGI-CoWFS — Dual-Mount FUSE3 MVCC Copy-on-Write Workspace Filesystem</text>
+
+  <!-- Left Branch: Base(E_k) + Delta_H -->
+  <rect x="52" y="654" width="304" height="72" rx="11" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/>
+  <text x="204" y="682" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="14.5" font-weight="800" fill="#0369A1">Human Write Branch: Base(Eₖ) + Δ_H</text>
+  <text x="204" y="707" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12.3" font-weight="600" fill="#0F172A">Lock-Free Parallel Reads · Live Notes Edits</text>
+
+  <!-- Center Epoch Snapshot: Base(E_k) -> E_{k+1} -->
+  <rect x="420" y="654" width="360" height="72" rx="11" fill="#FFFFFF" stroke="#059669" stroke-width="2.2"/>
+  <text x="600" y="682" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="14.5" font-weight="800" fill="#065F46">Immutable Snapshot Base(Eₖ) → Base(Eₖ₊₁)</text>
+  <text x="600" y="707" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12.3" font-weight="600" fill="#0F172A">git merge-file 3-Way Commit · Whiteout Tombstones</text>
+
+  <!-- Right Branch: Base(E_k) + Delta_A -->
+  <rect x="844" y="654" width="304" height="72" rx="11" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+  <text x="996" y="682" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="14.5" font-weight="800" fill="#B45309">Agent Write Branch: Base(Eₖ) + Δ_A</text>
+  <text x="996" y="707" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="12.3" font-weight="600" fill="#0F172A">rm -rf Contained · 0.48 ms Instant Rollback</text>
+
+  <!-- 3-Way Merge Arrows into Base(E_{k+1}) -->
+  <line x1="360" y1="690" x2="415" y2="690" stroke="#059669" stroke-width="2.2" marker-end="url(#arrGreen)"/>
+  <text x="387" y="682" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="11.5" font-weight="800" fill="#047857">merge</text>
+
+  <line x1="840" y1="690" x2="785" y2="690" stroke="#059669" stroke-width="2.2" marker-end="url(#arrGreen)"/>
+  <text x="813" y="682" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Inter, Roboto, sans-serif' font-size="11.5" font-weight="800" fill="#047857">merge</text>
+</svg>

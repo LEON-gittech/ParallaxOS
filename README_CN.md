@@ -12,7 +12,7 @@
 [![DockerHub](https://img.shields.io/badge/dockerhub-leonwang24%2Fparallax--os%3Av0.0.1-2496ed?style=flat-square)](https://hub.docker.com/r/leonwang24/parallax-os)
 [![Agent Runtime](https://img.shields.io/badge/CUA-Open--Source%20Skydive%20(localdive)-d97706?style=flat-square)](./third_party/localdive)
 
-[**English**](./README.md) · [**简体中文**](./README_CN.md) · [**完整实机演示视频（含全片配乐 MP4）**](./assets/demo/parallaxos_v0.0.1_demo.mp4)
+[**English**](./README.md) · [**简体中文**](./README_CN.md) · [**▶ 点击在线播放完整配乐演示视频**](https://leon-gittech.github.io/ParallaxOS/demo.html)
 
 </div>
 
@@ -32,7 +32,13 @@
 
 ## 日常办公全流程实机演示（`v0.0.1`）
 
-> **58.6 秒 `1440×900` 30fps 完整实录视频（含全片无缝配乐）**：[`assets/demo/parallaxos_v0.0.1_demo.mp4`](./assets/demo/parallaxos_v0.0.1_demo.mp4)
+<p align="center">
+  <a href="https://leon-gittech.github.io/ParallaxOS/demo.html" title="点击直接播放 1440×900 30fps 全片配乐版有声视频">
+    <img src="./assets/demo/parallaxos_preview.gif" width="100%" alt="ParallaxOS v0.0.1 实机动态预览 — 点击播放完整高清有声视频" />
+  </a>
+  <br/>
+  <sub><b>▶ 点击上方动态画面</b>直接打开 <code>1440×900</code> 30fps 全片配乐在线流式播放器</sub>
+</p>
 
 | 1. 在「我的桌面」写备忘录，Spotlight 一句话交办差旅 | 2. 人机真正并行读写 + 右下角 30fps 实时画中画 |
 | :---: | :---: |
@@ -52,45 +58,9 @@
 
 ## 核心系统架构与四大原语
 
-```mermaid
-flowchart TB
-    subgraph Shell["macOS 风格 ParallaxOS 桌面外壳 (:8080)"]
-        Menu["毛玻璃顶栏 · 分段空间切换器 [我的桌面 | Agent 桌面]"]
-        Swipe["200vw 60fps 硬件加速横向滑屏 + 30fps 右下角实时画中画"]
-        SyncUI["MVCC 三方差异对比 · 一键合入 / <1ms 秒级撤回面板"]
-    end
-
-    subgraph Arbiter["ParallaxOS 控制面与协议级视窗仲裁器"]
-        RFBGate["RFB 3.8 协议层输入门禁 (DETACHED / PEEK / TAKEOVER)"]
-        CredProxy["OS 托管凭据代理 (/internal/llm/v1/messages · 物理屏蔽原始密钥)"]
-    end
-
-    subgraph HumanRealm["人类主体域 (P_H · UID 1001)"]
-        VH["独立 Headless Sway 合成器 V_H (wayland-human · 1440x900) + wayvnc :5901"]
-        HSecrets["私人主目录 /home/human (.ssh 私钥与私人机密文档)"]
-    end
-
-    subgraph AgentRealm["Agent 主体域 (P_A · UID 1002 · bubblewrap PID/IPC/Mount 内核沙盒)"]
-        VA["独立 Headless Sway 合成器 V_A (wayland-agent · 1440x900) + wayvnc :5902"]
-        Skydive["开源 Skydive 运行时 (localdive 视觉 CUA + CoW 工作区终端)"]
-    end
-
-    subgraph CoW["PostAGI-CoWFS (双挂载点 FUSE3 MVCC 文件系统 :18081)"]
-        Base["不可变基线快照 Base(E_k)"]
-        DH["人类分支视图: Base(E_k) + Δ_H (P_H /workspace)"]
-        DA["Agent 分支视图: Base(E_k) + Δ_A (P_A /workspace)"]
-    end
-
-    Swipe <-->|"全读写 WebSocket"| VH
-    Swipe <-->|"受仲裁 WebSocket"| RFBGate
-    RFBGate <-->|"PEEK 只读丢包 / TAKEOVER 原子接管"| VA
-    Skydive -->|"grim 截屏 + RFB Seat_A 租约输入"| VA
-    Skydive -->|"无密钥本地回环"| CredProxy
-    VH --> DH
-    Skydive --> DA
-    Base --- DH
-    Base --- DA
-```
+<p align="center">
+  <img src="./assets/architecture_cn.svg" width="100%" alt="ParallaxOS v0.0.1 后 AGI 时代双主体并行桌面系统架构" />
+</p>
 
 1. **双视窗硬隔离与零延迟检视（`V_H` ⊥ `V_A`）**：两套完全独立的 Wayland 合成器与 D-Bus 会话总线；前端双路 VNC 热连接配合 `translate3d` 横向切换（**0ms 黑屏重连**），右下角画中画 30fps 实时镜像 `Agent 桌面` 与平滑缓动光标。
 2. **协议层视窗仲裁器（Wire-Level View Arbiter）**：在 RFB 3.8 二进制帧层（[`os/arbiter_server.py`](./os/arbiter_server.py)）强制执行状态机——`PEEK` 模式在服务端直接丢弃所有键鼠与剪贴板写入包，观察绝不误触；`TAKEOVER` 模式原子冻结 Agent `Seat_A` 输入租约，本人操作完一键交还。
